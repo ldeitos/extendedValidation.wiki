@@ -72,7 +72,8 @@ Identificando no parâmetro
 public class VendasBC {
 
     @Audit(auditRef="consulta de vendas")
-    public void consultar(@Audited(auditRef="parâmetros aplicados na consulta") Parametro par){}
+    public void consultar(
+        @Audited(auditRef="parâmetros aplicados na consulta") Parametro par){}
 
 }
 ``` 
