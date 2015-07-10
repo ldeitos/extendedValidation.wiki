@@ -161,7 +161,7 @@ A abordagem padrão de origem de mensagem adotado pelo *ExtendedValidation* é a
 java myApp -Dcom.github.ldeitos.validation.message.files= moduleXErrorMessages, moduleYErrorMessages, ... 
 ```
 
--Configurar através do arquivo ***extendedValidation.xml***
+- Configurar através do arquivo ***extendedValidation.xml***
 ```xml
 <!--?xml version="1.0" encoding="UTF-8"?-->
 <extended-validation>
@@ -188,6 +188,15 @@ Para substituir o *MessagesSource* padrão do componente basta configurar a sua 
 </extended-validation>
 ```
 
-Também é disponibilizado a classe abstrata *AbstractMessagesSource*, cuja implementação verifica se o template de mensagem recebido está no formato padrão de chave de busca - *"{chave.para.minhamensagem}"* - ou, opcionalmente, a variação identificada por "[...]", antes de tentar recuperar a mensagem na origem definida.
+Também é disponibilizado a classe abstrata *AbstractMessagesSource*, cuja implementação verifica se o template de mensagem recebido está no formato padrão de chave de busca - *"{chave.para.minhamensagem}"* - ou, opcionalmente, a variação identificada por *"[...]"*, antes de tentar recuperar a mensagem na origem definida.
 
 Caso se utilize a classe abstrata e o template definido na *constraint* não seja compatível com o padrão de chave de busca, o próprio texto do template é retornado pelo *MessagesSource*. É importante que o mesmo comportamento seja adotado pelas implementações próprias, tanto para este caso como quando a chave utilizada não recupera nenhuma mensagem.
+
+###Configuração e uso
+
+Para utilizar o ExtendedValidation é necessário adicionar ao projeto as seguintes dependências:
+
+- [extendedValidation](http://search.maven.org/#search%7Cga%7C1%7Cextendedvalidation)
+- [extendedValidation-core](http://search.maven.org/#search%7Cga%7C1%7Cextendedvalidation)
+- [BeanValidation API 1.1](http://search.maven.org/#artifactdetails%7Cjavax.validation%7Cvalidation-api%7C1.1.0.Final%7Cjar)
+- Uma implementação da *BeanValidation API 1.1* ([Ex.: Hibernate Validator](http://search.maven.org/#artifactdetails%7Corg.hibernate%7Chibernate-validator%7C5.1.2.Final%7Cjar))
