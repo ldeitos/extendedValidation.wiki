@@ -220,7 +220,7 @@ O *ExtendedValidation* já possui as configurações necessárias para que seus 
 </validation-config>
 ```
 
-O uso do arquivo de configuração ***extendedValidation.xml*** somente é exigido caso seja preciso configurar múltiplos arquivos como fonte das mensagens ou se for necessário substituir a implementação padrão de *MessagesSource* do componente, conforme já mencionado anteriormente.
+O uso do arquivo de configuração ***extendedValidation.xml***, o qual deverá estar na pasta META-INF, somente é exigido caso seja preciso configurar múltiplos arquivos como fonte das mensagens ou se for necessário substituir a implementação padrão de *MessagesSource* do componente, conforme já mencionado anteriormente.
 
 O arquivo de configuração deve ser declarado, se necessário, uma única vez no projeto, ou seja, caso o projeto seja composto de múltiplos módulos, apenas uma ocorrência do arquivo deverá estar presente no path da aplicação.
 
