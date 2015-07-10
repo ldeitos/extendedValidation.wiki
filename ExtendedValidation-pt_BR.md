@@ -200,3 +200,41 @@ Para utilizar o ExtendedValidation é necessário adicionar ao projeto as seguin
 - [extendedValidation-core](http://search.maven.org/#search%7Cga%7C1%7Cextendedvalidation)
 - [BeanValidation API 1.1](http://search.maven.org/#artifactdetails%7Cjavax.validation%7Cvalidation-api%7C1.1.0.Final%7Cjar)
 - Uma implementação da *BeanValidation API 1.1* ([Ex.: Hibernate Validator](http://search.maven.org/#artifactdetails%7Corg.hibernate%7Chibernate-validator%7C5.1.2.Final%7Cjar))
+
+O *ExtendedValidation* já possui as configurações necessárias para que seus recursos sejam integrados ao mecanismo de validação. Entretanto, caso seu projeto possua configurações próprias declaradas no arquivo ***validation.xml*** é necessário que uma das seguintes ações sejam tomadas:
+
+- Remover as configurações atuais e substituí-las pelos mecanismos disponibilizados pelo *ExtendedValidation*
+- Adicionar as configurações necessárias para o correto funcionamento do *ExtendedValidation*, conforme segue:
+```xml
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<validation-config>
+  <message-interpolator>
+  com.github.ldeitos.validation.impl.interpolator.ExtendedParameterMessageInterpolator
+  </message-interpolator>
+   
+  <constraint-validator-factory>
+  com.github.ldeitos.validation.impl.factory.CdiLookupConstraintValidationFactory
+  </constraint-validator-factory>
+    
+  ...
+</validation-config>
+```
+
+O uso do arquivo de configuração ***extendedValidation.xml*** somente é exigido caso seja preciso configurar múltiplos arquivos como fonte das mensagens ou se for necessário substituir a implementação padrão de *MessagesSource* do componente, conforme já mencionado anteriormente.
+
+O arquivo de configuração deve ser declarado, se necessário, uma única vez no projeto, ou seja, caso o projeto seja composto de múltiplos módulos, apenas uma ocorrência do arquivo deverá estar presente no path da aplicação.
+
+Abaixo segue modelo do arquivo ***extendedValidation.xml*** para referência.
+```xml
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<extended-validation>
+    <!--Nome qualificado da instância de MessagesSource a ser utilizado-->
+    <message-source></message-source> 
+    <!--Lista de arquivos que conterão as mensagens da aplicação-->
+    <message-files>
+        <!--nome de arquivo, sem extensão-->
+        <message-file></message-file>
+        <message-file></message-file>
+    </message-files>
+</extended-validation>
+```
