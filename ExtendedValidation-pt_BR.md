@@ -28,3 +28,77 @@ Tendo em mente que entidades e interfaces de serviços mudam com menor frequênc
 ![](http://extendedvalidation.sourceforge.net/images/Desacoplado.png)
 
 A Factory implementada permite a convivência entre o modelo proposto e o padrão definido pela [*BeanValidation API 1.1*](http://cdi-spec.org/), ou seja, é possível existir definições de *Constraint* relacionadas a interfaces e outras definindo classes concretas, ambas serão igualmente tratadas na fase de resolução do validador a ser aplicado.
+
+###Suporte extendido a parametrização do texto das mensagens
+
+As possibilidades de parametrização do texto das mensagens geradas para o sistema através da violação das Constraint foram ampliadas com o uso do ExtendedValidation.
+
+A [*BeanValidation API 1.1*](http://cdi-spec.org/) define que os campos declarados na *Constraint*, além de *EL expressions* e algumas variáveis pré-definidas podem ser utilizadas para resolver a mensagem na fase de interpolação. Abaixo está exemplificado como um campo ("label") é utilizado para valorizar um parâmetro definido em uma mensagem.
+```java
+// Definição da Constraint
+@Constraint(validatedBy = MyValidator.class)
+@Documented
+@Target({ METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER })
+@Retention(RUNTIME)
+public @interface MyConstraint {
+    String label() default "";
+    String message() default "{label} invalida";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+```
+```java
+// Aplicação da Constraint em uma entidade
+@MyConstraint(label="Minha entidade")
+public class MyEntity {
+    ...
+}
+```
+
+No exemplo demonstrado a mensagem gerada seria "Minha entidade invalida".
+
+O mecanismo proposto pela [*BeanValidation API 1.1*](http://cdi-spec.org/) é muito flexível e atende a maioria dos cenários comuns de uso. Entretanto, em sistemas cujo as mensagens são pré-cadastradas e reaproveitadas em múltiplos cenários, ou ainda quando a *constraint* é reutilizada gerando mensagens diferentes em momentos distintos, a necessidade de prever todos os parâmetros que serão utilizados ao longo do tempo no momento da definição da *constraint* pode tornar-se inconveniente.
+
+Com a proposta de ampliar as possibilidades de parametrização de mensagens e permitir que isso seja realizado no momento da aplicação da *constraint*, e não no de sua definição, o *ExtendedValidation* adiciona a possibilidade de declarar o campo ***messageParameters*** na *constraint*. Caso o campo esteja presente, seu conteúdo é processado pela implementação do interpolador disponibilizado pelo componente, que extrai o par 'chave=valor' e envia para o interpolador default da implementação da API escolhida para o projeto.
+
+```java
+// Definição da Constraint
+@Constraint(validatedBy = MyValidator.class)
+@Documented
+@Target({ METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER })
+@Retention(RUNTIME)
+public @interface MyConstraint {
+    String[] messageParameters() default {};
+    String message() default "{label} invalida";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+```
+```java
+// Aplicação da Constraint em uma entidade
+@MyConstraint(messageParameters={"label=Minha entidade"})
+public class MyEntity {
+    ...
+}
+```
+
+A mensagem resultante será idêntica a do caso anterior.
+
+É importante salientar que o componente não efetiva a resolução dos parâmetros na mensagem, esta fase é executada pelo interpolador padrão da implementação concreta da API utilizada no projeto. A implementação de interpolador do componente é um *decorator* que tem apenas a função de processar os parâmetros definidos em ***messageParameters*** e enviá-los ao interpolador padrão como se tivessem sido definidos da forma especificada pela API.
+
+A parametrização de mensagens pode ser realizada no esquema 'chave=valor' ou apenas informando o valor a ser interpolado. Entretanto, neste caso, é necessário que a mensagem defina o parâmetro no padrão de índice, como em: "{0} invalida".
+
+Uma vez que o campo ***messageParameters*** é um array, é possível informar múltiplos parâmetros adicionando-os separados por vírgula, como nos exemplos abaixo:
+```java
+@MyConstraint(messageParameters={"par1=val1", "par2=val2", "par3=val3"}, 
+              message="{par1} deve ser diferente de {par2} e {par3}")
+public class MyEntity {
+    ...
+}
+
+@MyConstraint(messageParameters={"val1", "val2", "val3"}, 
+              message="{0} deve ser diferente de {1} e {2}")
+public class MyEntity {
+    ...
+}
+```
