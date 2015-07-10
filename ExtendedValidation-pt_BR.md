@@ -102,3 +102,59 @@ public class MyEntity {
     ...
 }
 ```
+
+###Múltiplas fontes de mensagens
+
+A [*BeanValidation API 1.1*](http://cdi-spec.org/) possibilita duas formas para atribuir mensagens à *constraint*:
+
+- Atribuindo o texto da mensagem diretamente ao atributo ***message***, seja na declaração ou no aplicação da *constraint*, como exemplificado abaixo:
+```java
+@Constraint(validatedBy = MyValidator.class)
+@Documented
+@Target({ METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER })
+@Retention(RUNTIME)
+public @interface MyConstraint {
+    String[] messageParameters() default {};
+    String message() default "Minha Mensagem";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+ 
+// OU //
+ 
+@MyConstraint(message="Minha Mensagem")
+public class MyClass {
+    ...
+}
+```
+
+- Atribuir ao atributo "message" uma chave que identifica a mensagem a ser recuperada no arquivo "ValidationMessages.properties", como segue:
+```java
+@Constraint(validatedBy = MyValidator.class)
+@Documented
+@Target({ METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER })
+@Retention(RUNTIME)
+public @interface MyConstraint {
+    String[] messageParameters() default {};
+    String message() default "{meusistema.minhamensagem}";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+ 
+// OU //
+ 
+@MyConstraint(message="{meusistema.minhamensagem}")
+public class MyClass {
+    ...
+}
+```
+
+Em consonância com a especificação, o *ExtendedValidation* mantém as formas de especificar as mensagens acima demonstradas, porém expande as possibilidades de definição do repositório das mensagens, disponibilizando um mecanismo simplificado para configuração de múltiplos arquivos *.properties* ou mesmo definir uma implementação própria que recupere as mensagens a partir de outro tipo de fonte como banco de dados, módulo ou aplicação externa ao sistema, rotinas mainframe, etc.
+
+Esta abordagem dispensa que aplicações compostas por múltiplos módulos necessitem centralizar as mensagens em um único arquivo, procedimento que pode trazer transtornos em ambientes aonde há o desenvolvimento concorrente de módulos por times distintos, além de facilitar o reaproveitamento de fontes de mensagens legadas.
+
+#####Configuração de múltiplos arquivos de mensagens
+A abordagem padrão de origem de mensagem adotado pelo *ExtendedValidation* é a recuperação em arquivos  *.properties*, sendo que é possível se utilizar de múltiplos arquivos para este fim. Existem duas formas para configurar este comportamento:
+
+- Definir a variável de ambiente "com.github.ldeitos.validation.message.files" atribuindo a essa a lista de nomes de arquivos a serem considerados separados por ",". O exemplo a seguir demonstra a configuração da variável de sistema ao iniciar a aplicação java, entretanto a forma de efetuar esta configuração varia de acordo com o ambiente, como por exemplo o servidor de aplicação utilizado.
+    java myApp -Dcom.github.ldeitos.validation.message.files= moduleXErrorMessages, moduleYErrorMessages, ... 
