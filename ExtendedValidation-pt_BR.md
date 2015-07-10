@@ -157,4 +157,37 @@ Esta abordagem dispensa que aplicações compostas por múltiplos módulos neces
 A abordagem padrão de origem de mensagem adotado pelo *ExtendedValidation* é a recuperação em arquivos  *.properties*, sendo que é possível se utilizar de múltiplos arquivos para este fim. Existem duas formas para configurar este comportamento:
 
 - Definir a variável de ambiente "com.github.ldeitos.validation.message.files" atribuindo a essa a lista de nomes de arquivos a serem considerados separados por ",". O exemplo a seguir demonstra a configuração da variável de sistema ao iniciar a aplicação java, entretanto a forma de efetuar esta configuração varia de acordo com o ambiente, como por exemplo o servidor de aplicação utilizado.
-    java myApp -Dcom.github.ldeitos.validation.message.files= moduleXErrorMessages, moduleYErrorMessages, ... 
+```bash
+java myApp -Dcom.github.ldeitos.validation.message.files= moduleXErrorMessages, moduleYErrorMessages, ... 
+```
+
+-Configurar através do arquivo ***extendedValidation.xml***
+```xml
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<extended-validation>
+    <message-files>
+        <message-file>moduleXErrorMessages</message-file>
+        <message-file>moduleYErrorMessages</message-file>
+        ...
+    </message-files>
+</extended-validation>
+```
+
+Em ambos os casos o arquivo padrão definido pela API, o ***ValidationMessages.properties***, será considerado caso esteja presente no *path* da aplicação, independente de ter sido ou não mencionado na configuração. Caso ambas as formas forem utilizadas concorrentemente, tanto o conteúdo do arquivo de configuração quanto da variável de sistema será considerado, sendo que duplicações são eliminadas.
+
+Finalmente, caso uma mesma chave esteja definida em mais de um arquivo, será recuperada a que for encontrada primeiro pelo mecanismo.
+
+#####Redefinição da origem das mensagens
+Como já mencionado também é possível substituir a fonte das mensagens, ou seja, utilizar outro tipo de repositório que não arquivos *.properties*. Para este fim, o *ExtendedValidation* disponibiliza a interface *MessagesSource*, a qual pode ser implementada livremente pela equipe do projeto afim de utilizar o meio desejado para recuperar as mensagens do sistema.
+
+Para substituir o *MessagesSource* padrão do componente basta configurar a sua implementação no arquivo ***extendedValidation.xml***:
+```xml
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<extended-validation>
+    <message-source>com.foo.bar.MyMessageSource</message-source>
+</extended-validation>
+```
+
+Também é disponibilizado a classe abstrata *AbstractMessagesSource*, cuja implementação verifica se o template de mensagem recebido está no formato padrão de chave de busca - *"{chave.para.minhamensagem}"* - ou, opcionalmente, a variação identificada por "[...]", antes de tentar recuperar a mensagem na origem definida.
+
+Caso se utilize a classe abstrata e o template definido na *constraint* não seja compatível com o padrão de chave de busca, o próprio texto do template é retornado pelo *MessagesSource*. É importante que o mesmo comportamento seja adotado pelas implementações próprias, tanto para este caso como quando a chave utilizada não recupera nenhuma mensagem.
