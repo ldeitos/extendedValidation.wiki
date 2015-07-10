@@ -1,8 +1,6 @@
 Licenses
 
-[![](http://extendedvalidation.sourceforge.net/images/osi_logo.png)](http://opensource.org/licenses/cddl1.txt)
-
-[![](http://www.gnu.org/graphics/lgplv3-88x31.png)](http://www.gnu.org/licenses/lgpl-3.0.txt)
+[![](http://extendedvalidation.sourceforge.net/images/osi_logo.png)](http://opensource.org/licenses/cddl1.txt) [![](http://www.gnu.org/graphics/lgplv3-88x31.png)](http://www.gnu.org/licenses/lgpl-3.0.txt)
 
 ![Javadoc](http://extendedvalidation.sourceforge.net/images/javadoc.png)
 
