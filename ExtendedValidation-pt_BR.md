@@ -2,7 +2,7 @@
 ##Uma extensão do BeanValidation 1.1
 
 1. [Objetivo](#obj)
-  1. [Flexível, estensível e fácil de usar](#flxEstEasUse)
+  1. [Flexível, extensível e fácil de usar](#flxEstEasUse)
 2. [Características](#feat)
   1. [Integrado ao CDI](#cdiInt)
   2. [Suporte estendido a parametrização do texto das mensagens](#extMssParamSup)
@@ -12,7 +12,7 @@
 3. [Configuração e uso](#config)
 
 ###<a name="obj">Objetivo</a>
-####<a name="flxEstEasUse">Flexível, estensível e fácil de usar</a> [:arrow_heading_up:](#top)
+####<a name="flxEstEasUse">Flexível, extensível e fácil de usar</a> [:arrow_heading_up:](#top)
 Este componente não é uma implementação completa do [*BeanValidation API 1.1*](http://cdi-spec.org/), e sim uma extensão que adiciona funcionalidades a essa, independente da implementação concreta utilizada, e pode facilmente ser integrada a projetos novos ou existentes.
 
 Todas as implementações de elementos da API delegam, ao final de seu incremento à funcionalidade, a conclusão do processamento ao seu par padrão definido pela implementação da API escolhida. Este princípio garante que comportamentos existentes em projetos legados não sejam afetados, minimizando riscos na adoção do componente neste cenário.
