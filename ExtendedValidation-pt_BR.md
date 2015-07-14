@@ -11,16 +11,16 @@
     2. [Redefinição da origem das mensagens](#redMssgSrc)
 3. [Configuração e uso](#config)
 
-###<a name="obj">Objetivo</a> [:arrow_heading_up:](#top)
-####<a name="flxEstEasUse">Flexível, estensível e fácil de usar</a>
+###<a name="obj">Objetivo</a>
+####<a name="flxEstEasUse">Flexível, estensível e fácil de usar</a> [:arrow_heading_up:](#top)
 Este componente não é uma implementação completa do [*BeanValidation API 1.1*](http://cdi-spec.org/), e sim uma extensão que adiciona funcionalidades a essa, independente da implementação concreta utilizada, e pode facilmente ser integrada a projetos novos ou existentes.
 
 Todas as implementações de elementos da API delegam, ao final de seu incremento à funcionalidade, a conclusão do processamento ao seu par padrão definido pela implementação da API escolhida. Este princípio garante que comportamentos existentes em projetos legados não sejam afetados, minimizando riscos na adoção do componente neste cenário.
 
 Idealizado para facilitar o uso da validação através da [*BeanValidation API*](http://cdi-spec.org/) em projetos grandes e complexos, apresentando soluções como: permitir o desacoplamento entre as *Constraint* das implementações dos *ConstraintValidator*; possibilita especificar múltiplos arquivos de mensagens ou mesmo substituir o uso de arquivos por outra fonte, como por exemplo banco de dados, módulos ou aplicações externas, rotinas mainframe etc.; também disponibiliza um incremento à API para simplificar a atribuição de valores a parâmetros especificados em mensagens na fase de interpolação.
 
-###<a name="feat">Características</a> [:arrow_heading_up:](#top)
-####<a name="cdiInt">Integrado ao CDI</a>
+###<a name="feat">Características</a>
+####<a name="cdiInt">Integrado ao CDI</a> [:arrow_heading_up:](#top)
 O *ExtendedValidation* possui uma implementação de *ConstraintValidatorFactory* integrada ao contexto de dependências da [API CDI](http://cdi-spec.org/), possibilitando que a instância do validador declarado pela *Constraint* seja recuperada a partir de uma interface, tornando possível desacoplar esses elementos.
 
 A especificação do [*BeanValidation API 1.1*](http://cdi-spec.org/) relaciona a descrição da *Constraint* com seu validador diretamente através da classe desse último, como exemplificado no modelo abaixo:
@@ -189,7 +189,7 @@ Em ambos os casos o arquivo padrão definido pela API, o ***ValidationMessages.p
 
 Finalmente, caso uma mesma chave esteja definida em mais de um arquivo, será recuperada a que for encontrada primeiro pelo mecanismo.
 
-#####<a name="redMssgSrc">Redefinição da origem das mensagens</a>
+#####<a name="redMssgSrc">Redefinição da origem das mensagens</a> [:arrow_heading_up:](#top)
 Como já mencionado também é possível substituir a fonte das mensagens, ou seja, utilizar outro tipo de repositório que não arquivos *.properties*. Para este fim, o *ExtendedValidation* disponibiliza a interface *MessagesSource*, a qual pode ser implementada livremente pela equipe do projeto afim de utilizar o meio desejado para recuperar as mensagens do sistema.
 
 Para substituir o *MessagesSource* padrão do componente basta configurar a sua implementação no arquivo ***extendedValidation.xml***:
