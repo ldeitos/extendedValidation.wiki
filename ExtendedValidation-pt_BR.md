@@ -307,7 +307,9 @@ O mecanismo baseia-se na interceptação da chamada de métodos identificados co
 
 ```xml
 <interceptors>
-    <class>com.github.ldeitos.validation.impl.interceptor.ValidateParametersInterceptor</class>
+    <class>
+    com.github.ldeitos.validation.impl.interceptor.ValidateParametersInterceptor
+    </class>
 </interceptors>
 ```
 
