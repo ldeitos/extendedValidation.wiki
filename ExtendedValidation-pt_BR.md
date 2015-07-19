@@ -247,13 +247,16 @@ public class Country {
     public String getName() { ... }
 }
 
-public interface AddressValidator extends ConstraintValidator<ValidAddress, Address> {
+public interface AddressValidator extends 
+        ConstraintValidator<ValidAddress, Address> {
 
 }
 
-public class AddressValidatorImpl extends AbstractExtendedValidator<ValidAddress, Address> 
-	implements AddressValidator {
-	private static final int TAMANHO_MINIMO = 3;
+public class AddressValidatorImpl extends 
+        AbstractExtendedValidator<ValidAddress, Address> implements 
+        AddressValidator {
+	
+        private static final int TAMANHO_MINIMO = 3;
 	
 	@Inject
 	private CountryBC countryBC;
