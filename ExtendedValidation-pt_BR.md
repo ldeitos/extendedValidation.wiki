@@ -399,11 +399,7 @@ Abaixo segue modelo do arquivo ***extendedValidation.xml*** para referência.
 <extended-validation>
     <!--Nome qualificado da instância de MessagesSource a ser utilizado-->
     <message-source></message-source>
-    <!--Nome qualificado da instância de ValidationClosure a ser utilizado 
-    caso não se atribua uma instância específica no interceptor 
-    @ValidateParameters. Se não configurado é utilizado a impelemetação 
-    default cuja execução resulta no lançamento de uma ViolationException
-    contendo as mensagens de violação registradas durante a validação-->
+    <!--Nome qualificado da instância de ValidationClosure a ser utilizado-->
     <validation-closure></validation-closure>
     <!--Lista de arquivos que conterão as mensagens da aplicação-->
     <message-files>
