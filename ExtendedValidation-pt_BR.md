@@ -342,15 +342,17 @@ Também é possível identificar parâmetros que devem ser ignorados na intercep
 ```java
 public class ProdutoBC {
 	@ValidateParameters(closure=@Closure("minhaClosure"))
-	public void movimentarEstoque(Produto produto, @SkipValidation Destino destino){ ... };
+	public void movimentarEstoque(Produto produto, 
+            @SkipValidation Destino destino){ ... };
 }
 ```
 
 Afim de manter aderência a especificação do BeanValidation, também pode-se informar grupos de validação a serem aplicados na validação dos parâmetros interceptados, conforme pode-se verificar no seguinte exemplo:
 ```java
 public class ProdutoBC {
-	@ValidateParameters(groups = {GrupoA.class, GrupoB.class}, closure=@Closure("minhaClosure"))
-	public void movimentarEstoque(Produto produto, @SkipValidation Destino destino){ ... };
+	@ValidateParameters(groups = {GrupoA.class, GrupoB.class}, 
+            closure=@Closure("minhaClosure"))
+	public void movimentarEstoque(Produto produto, Destino destino){ ... };
 }
 ```
 
