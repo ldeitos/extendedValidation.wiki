@@ -8,6 +8,4 @@
 
 Licenses
 
-[![](http://extendedvalidation.sourceforge.net/images/osi_logo.png)](http://opensource.org/licenses/cddl1.txt)
-
-[![](http://www.gnu.org/graphics/lgplv3-88x31.png)](http://www.gnu.org/licenses/lgpl-3.0.txt)
+[![](https://github.com/ldeitos/repository/blob/master/site/extendedValidation/images/license-osi-mit.png)](http://http://opensource.org/licenses/MIT)
