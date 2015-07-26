@@ -8,4 +8,4 @@
 
 License
 
-[![](https://github.com/ldeitos/repository/blob/master/site/extendedValidation/images/license-osi-mit.png)](http://http://opensource.org/licenses/MIT)
+[![](https://github.com/ldeitos/repository/blob/master/site/extendedValidation/images/license-osi-mit.png)](http://opensource.org/licenses/MIT)
